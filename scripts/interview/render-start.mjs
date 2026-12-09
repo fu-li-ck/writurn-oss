@@ -15,4 +15,5 @@ Object.assign(process.env, {
   LIUCANG_SECURE_COOKIE: '1',
 });
 
-await import('../../src/server.mjs');
+const { server } = await import('../../src/server.mjs');
+server.listen(port, '0.0.0.0', () => console.log(`回写体验服务监听 ${port}`));
