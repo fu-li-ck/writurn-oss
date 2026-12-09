@@ -1,0 +1,47 @@
+{
+  "manifestVersion": 2,
+  "id": "rankable-collections",
+  "name": "可分级收藏示例",
+  "version": "1.0.0",
+  "description": "用不同字段与分组顺序测试同一个视图。",
+  "contributes": [
+    {
+      "contract": "collection.type@1",
+      "id": "exhibit",
+      "name": "展览样例",
+      "fields": [
+        {
+          "id": "tier",
+          "name": "评价",
+          "kind": "select",
+          "role": "ranking",
+          "options": [
+            { "id": "excellent", "name": "值得再看" },
+            { "id": "good", "name": "喜欢" },
+            { "id": "ordinary", "name": "一般" }
+          ]
+        }
+      ]
+    },
+    {
+      "contract": "collection.type@1",
+      "id": "walk",
+      "name": "徒步样例",
+      "fields": [
+        {
+          "id": "rating",
+          "name": "档位",
+          "kind": "select",
+          "role": "ranking",
+          "options": [
+            { "id": "s", "name": "夯" },
+            { "id": "a", "name": "顶级" },
+            { "id": "b", "name": "人上人" },
+            { "id": "c", "name": "NPC" },
+            { "id": "d", "name": "拉" }
+          ]
+        }
+      ]
+    }
+  ]
+}

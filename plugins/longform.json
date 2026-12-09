@@ -1,0 +1,101 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-longform",
+  "name": "长篇著作",
+  "version": "1.0.0",
+  "description": "按著作与独立章节组织长篇写作，编排卷部、修订状态，恢复草稿并汇总导出。停用保留全部原稿。",
+  "contributes": [
+    {
+      "contract": "collection.type@1",
+      "id": "project",
+      "name": "著作",
+      "writing": {
+        "contract": "document.editor@1",
+        "label": "写作计划与梗概",
+        "placeholder": "从一句话开始…"
+      },
+      "fields": [
+        {
+          "id": "genre",
+          "name": "体裁",
+          "kind": "text"
+        },
+        {
+          "id": "goal",
+          "name": "参考总字数",
+          "kind": "number"
+        },
+        {
+          "id": "stage",
+          "name": "状态",
+          "kind": "select",
+          "options": [
+            {
+              "id": "active",
+              "name": "写作中"
+            },
+            {
+              "id": "complete",
+              "name": "已完成"
+            },
+            {
+              "id": "archived",
+              "name": "已归档"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "contract": "collection.type@1",
+      "id": "chapter",
+      "name": "章节",
+      "writing": {
+        "contract": "document.editor@1",
+        "label": "章节正文",
+        "placeholder": "从一句话开始…"
+      },
+      "fields": [
+        {
+          "id": "project",
+          "name": "所属著作 ID",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "id": "part",
+          "name": "卷／部分",
+          "kind": "text"
+        },
+        {
+          "id": "position",
+          "name": "编排位置",
+          "kind": "number"
+        },
+        {
+          "id": "stage",
+          "name": "修订状态",
+          "kind": "select",
+          "options": [
+            {
+              "id": "outline",
+              "name": "构思"
+            },
+            {
+              "id": "draft",
+              "name": "初稿"
+            },
+            {
+              "id": "revision",
+              "name": "修订"
+            },
+            {
+              "id": "complete",
+              "name": "定稿"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

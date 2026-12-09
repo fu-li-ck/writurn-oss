@@ -1,0 +1,6 @@
+{
+  "manifestVersion":2,"id":"liucang-comparative-writing","name":"比较写作","version":"1.0.0",
+  "description":"可选写作扩展。一篇文章关联多部书籍、电影或其他收藏，在各作品详情中回看相关讨论。与单部书评、影评独立。",
+  "requires":[{"contract":"collection.type@1","plugin":"liucang-essays","contribution":"essay"}],
+  "contributes":[{"contract":"host.capability@1","id":"service","name":"比较写作","capability":"comparative-writing"}]
+}

@@ -1,0 +1,62 @@
+.cinema-ticket {
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  max-inline-size: 640px;
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ticket-accent) 44%, var(--ticket-paper));
+  border-radius: 10px;
+  color: var(--ticket-ink);
+  background: var(--ticket-paper);
+  font: 14px/1.45 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  break-inside: avoid;
+}
+.cinema-ticket-main { padding: 19px 17px; display: grid; align-content: center; gap: 7px; min-inline-size: 0; }
+.cinema-ticket-heading {
+  margin: 0; color: var(--ticket-accent); font-size: 12px; font-weight: 720; letter-spacing: .16em; overflow-wrap: anywhere;
+}
+.cinema-ticket-title {
+  font: 750 clamp(19px, 3.5vw, 30px)/1.25 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  overflow-wrap: anywhere;
+}
+.cinema-ticket-fields {
+  min-inline-size: 0; display: grid; align-content: center; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px; margin: 0; padding: 15px 16px;
+  border-inline-start: 1px dashed color-mix(in srgb, var(--ticket-accent) 70%, var(--ticket-paper));
+}
+.cinema-ticket-fields div { min-inline-size: 0; }
+.cinema-ticket-fields dt { color: var(--ticket-accent); font-size: 11px; }
+.cinema-ticket-fields dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cinema-ticket--program { grid-template-columns: 1fr; max-inline-size: 460px; border-top: 4px solid var(--ticket-accent); }
+.cinema-ticket--program .cinema-ticket-main { padding: 18px 18px 13px; }
+.cinema-ticket--program .cinema-ticket-fields { border: 0; border-block-start: 1px solid var(--ticket-accent); padding: 13px 18px 16px; }
+.film-ticket-section { display: grid; gap: 8px; margin: 4px 0 14px 47px; }
+.film-ticket-tools, .ticket-intake-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.ticket-intake, .ticket-template-edit { display: grid; gap: 12px; min-width: 0; }
+.ticket-intake { margin-block-start: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); }
+.ticket-template-edit { padding: 12px; background: var(--surface-alt, var(--surface)); border: 1px solid var(--line); border-radius: var(--radius); }
+.ticket-intake-actions .muted { margin: 0; }
+.ticket-scan-image { max-width: min(100%, 390px); max-height: 225px; object-fit: contain; border-radius: 6px; justify-self: start; }
+.ticket-intake [data-scan-result] { display: grid; justify-items: start; gap: 8px; }
+.ticket-intake [data-scan-result] details { width: 100%; }
+.ticket-intake [data-scan-result] pre { max-height: 14rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ticket-suggestions { display: flex; flex-wrap: wrap; gap: 5px 14px; margin: 0; padding-inline-start: 18px; overflow-wrap: anywhere; }
+.ticket-scan-advice { display: grid; gap: 7px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); }
+.ticket-scan-advice p { margin: 0; }
+.ticket-template-fields { min-width: 0; margin: 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius); }
+.ticket-template-field { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ticket-template-field > div { display: flex; gap: 4px; }
+.ticket-template-field .button { min-height: 32px; min-width: 32px; padding: 4px 7px; }
+.ticket-template-colors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ticket-template-colors input { min-height: 34px; width: 100%; padding: 3px; }
+@media (max-width: 500px) {
+  .cinema-ticket-main { padding-inline: 10px; }
+  .cinema-ticket-fields { padding-inline: 9px; gap: 8px 7px; }
+  .film-ticket-section { margin-inline-start: 0; }
+  .film-viewings > .related-heading { flex-wrap: wrap; }
+}
+@media print {
+  .cinema-ticket { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

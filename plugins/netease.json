@@ -1,0 +1,15 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-netease",
+  "name": "网易云音乐连接",
+  "version": "1.0.0",
+  "description": "导入网易云音乐专辑。已导入的收藏可独立保留。",
+  "contributes": [
+    {
+      "contract": "host.capability@1",
+      "id": "service",
+      "name": "网易云音乐连接",
+      "capability": "netease"
+    }
+  ]
+}

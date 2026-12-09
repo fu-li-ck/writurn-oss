@@ -1,0 +1,8 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-agent",
+  "name": "Agent 助手",
+  "version": "1.0.0",
+  "description": "连接自己的 API，使用内置工具整理、写作、搜索与正文排版，组合社区离线工具。结果预览后交给写作室保存。",
+  "contributes": [{ "contract": "host.capability@1", "id": "service", "name": "Agent 助手", "capability": "agent" }]
+}

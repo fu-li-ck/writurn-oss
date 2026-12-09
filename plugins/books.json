@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-books",
+  "name": "书籍",
+  "version": "1.1.0",
+  "description": "记录作者、版本与读完日期，写书评、读书笔记和摘录。",
+  "contributes": [
+    {
+      "contract": "collection.type@1",
+      "id": "book",
+      "name": "书籍",
+      "catalog": { "kind": "book", "fields": { "creator": "author", "edition": "edition", "isbn": "isbn" } },
+      "writing": { "contract": "document.editor@1", "label": "书评或读书笔记", "placeholder": "记下读到的想法、问题或一段摘录…" },
+      "fields": [
+        { "id": "author", "name": "作者", "kind": "text" },
+        { "id": "edition", "name": "出版社／版本", "kind": "text" },
+        { "id": "isbn", "name": "ISBN", "kind": "text" },
+        { "id": "finished", "name": "读完日期", "kind": "date" },
+        { "id": "rating", "name": "我的档位", "kind": "select", "role": "ranking", "options": [
+          { "id": "s", "name": "夯" }, { "id": "a", "name": "顶级" }, { "id": "b", "name": "人上人" }, { "id": "c", "name": "NPC" }, { "id": "d", "name": "拉" }
+        ] }
+      ]
+    }
+  ]
+}

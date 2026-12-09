@@ -1,0 +1,6 @@
+{
+  "manifestVersion":2,"id":"liucang-reading-addenda","name":"后来补记","version":"1.0.0",
+  "description":"可选书籍扩展。在划线或旧批注后追加新的理解，保留原判断、回应时的原稿和时间。停用后已有补记仍可阅读。",
+  "requires":[{"contract":"collection.type@1","plugin":"liucang-books","contribution":"book"}],
+  "contributes":[{"contract":"host.capability@1","id":"service","name":"后来补记","capability":"reading-addenda"}]
+}

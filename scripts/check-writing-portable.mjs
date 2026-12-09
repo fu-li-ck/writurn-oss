@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {mkdtemp,readFile,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {decodeMarkdownDocument} from '../public/document-codecs.js';
+const {chromium}=await import(process.env.LIUCANG_PLAYWRIGHT_MODULE||'playwright');
+const child=spawn(process.execPath,['src/server.mjs'],{env:{...process.env,LIUCANG_DB:':memory:',LIUCANG_PORT:'0'},windowsHide:true}),closed=once(child,'close');child.stderr.resume();let browser;
+try {
+ const base=await new Promise((resolve,reject)=>{child.once('exit',()=>reject(Error('server stopped')));child.stdout.on('data',data=>{const m=String(data).match(/http:\/\/127\.0\.0\.1:\d+/);if(m)resolve(m[0]);});});
+ browser=await chromium.launch({executablePath:process.env.LIUCANG_BROWSER,headless:true});const page=await browser.newPage({viewport:{width:1440,height:960}}),errors=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto(base);await page.locator('.app-masthead').waitFor();assert.ok((await page.request.post(base+'/api/plugins/catalog/liucang-essays',{data:{withCompanions:true}})).ok());await page.goto(base+'/writing');await page.locator('[data-work=new]').first().click();
+ const title='阅读与附近',body='<!-- liucang:columns=2 -->\n# 阅读与附近\n\n## 从日常出发\n\n'+('阅读需要停留与观察，让生活保留它的复杂性。'.repeat(12))+'\n\n**重点**、*强调*与==高亮==，保留[来源](https://example.org/reading)。\n\n- 记录具体经验\n- 保留疑问\n\n1. 重新阅读\n2. 修改判断\n\n> 理解从一个问题开始。\n\n行内 $x_i^2$。\n\n$$\n\\frac{S_1}{\\cancel{S}}\\longrightarrow\\frac{S_2}{a}\n$$\n\n![书页](/assets/folio.webp "width=50 align=center span=column")\n\n最后一段。\n\n';
+ await page.locator('textarea[name=title]').fill(title);await page.locator('[data-editor-view]').selectOption('edit');const source=page.locator('#body-source');await source.fill(body);
+ await page.locator('.draft-actions summary').click();await page.locator('[data-action=export-document]').click();const panel=page.locator('.writing-export-panel');await panel.locator('[data-export-status]').filter({hasText:'共 '}).waitFor();assert.equal(await panel.locator('[data-export-ratio]').inputValue(),'a4');
+ const output=await mkdtemp(join(process.env.TEMP||'.','liucang-portable-'));await writeFile(join(output,'original.md'),body);
+ async function download(control,name){const formats=panel.locator('.document-formats');if(await formats.getAttribute('open')===null)await formats.locator('summary').click();const pending=page.waitForEvent('download',{timeout:60000});pending.catch(()=>{});await panel.locator('['+control+']').click();const download=await pending;await download.saveAs(join(output,name));return new Uint8Array(await readFile(join(output,name)));}
+ const md=await download('data-export-md','manuscript.md');assert.equal(decodeMarkdownDocument(new TextDecoder().decode(md)).body,body);
+ await download('data-export-bundle','manuscript.zip');await download('data-export-word','manuscript.docx');
+ const word=await readFile(join(output,'manuscript.docx'));assert.equal(word.subarray(0,2).toString(),'PK');
+ const response=await page.request.post(base+'/api/documents/preview?kind=docx',{headers:{'content-type':'application/octet-stream'},data:word});assert.ok(response.ok(),await response.text());const imported=await response.json();assert.equal(imported.title,title);assert.ok(imported.body.includes('重点'));assert.ok(imported.body.includes('- 记录具体经验'));assert.ok(imported.body.includes('1. 重新阅读'));assert.ok(imported.body.includes('$$\n\\frac'));assert.ok(!await panel.locator('[data-export-status]').innerText().then(text=>text.includes('未能嵌入')));assert.ok(imported.body.includes('https://example.org/reading'));assert.ok(imported.body.includes('\\cancel{S}'));assert.ok(imported.images.length===1);await writeFile(join(output,'word-import.json'),JSON.stringify(imported));
+ await panel.locator('[data-export-ratio]').selectOption('tall');await panel.locator('[data-export-status]').filter({hasText:'共 '}).waitFor();await download('data-export-current','phone.png');await panel.screenshot({path:join(output,'phone-preview.png')});
+ await panel.locator('[data-export-close]').click();await page.locator('[data-action="toggle-writing-tools"]').click();
+ // Previewing a bundle never overwrites the current notes or uploads its images.
+ await page.locator('#document-file').setInputFiles(join(output,'manuscript.zip'));await page.locator('#document-import-actions').waitFor();assert.equal(await source.inputValue(),body);assert.equal((await(await page.request.get(base+'/api/writing-images')).json()).images.length,0);assert.ok(await page.locator('.document-import-attachments img').count()===1);await page.locator('[data-action=cancel-document]').click();assert.equal(await source.inputValue(),body);
+ await source.fill('');await page.locator('#document-file').setInputFiles(join(output,'manuscript.zip'));await page.locator('#document-import-actions').waitFor();await page.locator('[data-action=apply-document][data-mode=append]').click();await page.waitForFunction(()=>document.querySelector('#body-source').value.includes('/api/writing-images/'));const restored=await source.inputValue();assert.ok(restored.includes('\\cancel{S}'));assert.ok(restored.includes('最后一段。'));assert.ok(restored.startsWith('<!-- liucang:columns=2 -->'));
+ await page.goto(base+'/docs');await page.getByText('写作导入与导出（已实现）',{exact:true}).waitFor();assert.deepEqual(errors,[]);console.log('PASS: exact Markdown, image bundle preview/cancel/import, Word text/link/formula/image reimport, A4 default and phone PNG');console.log(output);
+}finally{await browser?.close();child.kill();await closed;}

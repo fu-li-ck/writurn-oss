@@ -1,0 +1,53 @@
+/* Loaded only by the desktop host; ordinary browser pages keep their layout. */
+:root { --desktop-caption-height: max(36px, env(titlebar-area-height, 36px)); --desktop-caption-width: max(148px, calc(100vw - env(titlebar-area-width, 100vw))); }
+.app-masthead {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 5 !important;
+  -webkit-app-region: drag !important;
+  padding-right: max(clamp(22px, 4.5vw, 76px), var(--desktop-caption-width)) !important;
+}
+.app-masthead :is(button, a, input, select, textarea, summary, [role='button']) { -webkit-app-region: no-drag !important; }
+.app-masthead .workspace-back { display: inline-grid; }
+body:has(dialog[open]) .app-masthead { -webkit-app-region: no-drag !important; }
+/* Full-height panels use their own heading as the native caption area. */
+dialog.writer, dialog.inspector {
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+}
+dialog.writer .dialog-heading, dialog.inspector .dialog-heading { -webkit-app-region: drag !important; }
+dialog.writer .dialog-heading :is(button, a, input, select), dialog.inspector .dialog-heading :is(button, a, input, select) { -webkit-app-region: no-drag !important; }
+dialog.writer .dialog-heading { padding-inline-end: max(14px, var(--desktop-caption-width)); }
+dialog.inspector .dialog-heading { padding-top: calc(20px + var(--desktop-caption-height)) !important; }
+body:not(:has(.app-masthead)) { padding-top: var(--desktop-caption-height) !important; }
+body:not(:has(.app-masthead))::before, body:has(dialog[open])::before {
+  content: '';
+  position: fixed;
+  inset: 0 var(--desktop-caption-width) auto 0;
+  height: var(--desktop-caption-height);
+  background: var(--background, #f6f5f0);
+  z-index: 2147483646;
+  -webkit-app-region: drag;
+}
+@media (max-width: 860px) {
+  /* The compact two-row header places navigation below the caption controls. */
+  .app-masthead { padding-top: 40px !important; padding-right: 20px !important; flex-wrap: wrap; }
+  .app-masthead .masthead-nav { order: 3; flex-basis: 100%; overflow-x: auto; }
+  .app-masthead .masthead-tools { margin-inline-start: auto; }
+  .app-masthead::before {
+    content: '';
+    position: absolute;
+    inset: 0 var(--desktop-caption-width) auto 0;
+    height: var(--desktop-caption-height);
+    -webkit-app-region: drag;
+  }
+}
+@media (display-mode: fullscreen) {
+  :root { --desktop-caption-height: 0px; --desktop-caption-width: 0px; }
+  .app-masthead { padding-right: clamp(22px, 4.5vw, 76px) !important; }
+}
+@media (max-width: 550px) {
+  dialog.writer .dialog-heading { padding-block-start: calc(4px + var(--desktop-caption-height)); padding-inline-end: 8px; }
+}

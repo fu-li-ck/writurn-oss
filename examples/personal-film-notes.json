@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 2,
+  "id": "personal-film-notes",
+  "name": "我的电影手记",
+  "version": "1.0.0",
+  "description": "自定义资料字段，复用电影资料库、共享写作室与按角色匹配的排行。可选工具不阻止独立使用。",
+  "requires": [
+    { "contract": "host.capability@1", "capability": "douban", "optional": true },
+    { "contract": "host.capability@1", "capability": "documents", "optional": true }
+  ],
+  "contributes": [
+    {
+      "contract": "collection.type@1", "id": "screening", "name": "电影手记",
+      "catalog": { "kind": "film", "fields": { "creator": "maker", "year": "year" } },
+      "writing": { "contract": "document.editor@1", "label": "我的观看札记", "placeholder": "从一个镜头开始…" },
+      "fields": [
+        { "id": "maker", "name": "创作者", "kind": "text" },
+        { "id": "year", "name": "年份", "kind": "number" },
+        { "id": "judgement", "name": "重看意愿", "kind": "select", "role": "ranking", "options": [
+          { "id": "return", "name": "愿意重看" }, { "id": "once", "name": "留在这次观看" }
+        ] }
+      ]
+    }
+  ]
+}

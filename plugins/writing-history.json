@@ -1,0 +1,5 @@
+{
+  "manifestVersion":2,"id":"liucang-writing-history","name":"文稿历史版本","version":"1.0.0",
+  "description":"可选写作扩展。记录正式保存的标题与正文，对照旧稿并取回草稿。停用保留历史，不追溯安装前已丢失的版本。",
+  "contributes":[{"contract":"host.capability@1","id":"service","name":"文稿历史版本","capability":"writing-history"}]
+}

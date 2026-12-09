@@ -1,0 +1,8 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-lan-sync",
+  "name": "局域网同步预览版",
+  "version": "0.1.0",
+  "description": "同一 Wi-Fi 或手机热点内配对接收新收藏和关联。已有内容冲突保留本机版本，暂不传播修改和删除。",
+  "contributes": [{"contract":"host.capability@1","id":"service","name":"局域网同步","capability":"lan-sync"}]
+}

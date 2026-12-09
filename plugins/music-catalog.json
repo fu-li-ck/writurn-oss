@@ -1,0 +1,15 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-music-catalog",
+  "name": "音乐资料库",
+  "version": "1.0.0",
+  "description": "检索 MusicBrainz、Apple 音乐目录和国会图书馆，选择具体发行版本。",
+  "contributes": [
+    {
+      "contract": "host.capability@1",
+      "id": "service",
+      "name": "音乐资料库",
+      "capability": "music-catalog"
+    }
+  ]
+}

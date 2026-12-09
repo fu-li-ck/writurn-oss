@@ -1,0 +1,21 @@
+{
+  "manifestVersion": 2,
+  "id": "review-outline",
+  "name": "评论提纲示例",
+  "version": "1.0.0",
+  "description": "适合书评、影评、乐评和随笔的 Markdown 提纲，用来验证自定义编辑器与格式回退。",
+  "contributes": [
+    {
+      "contract": "document.editor@1",
+      "id": "outline",
+      "name": "评论提纲",
+      "formats": ["markdown@1"],
+      "defaultFormat": "markdown@1",
+      "rows": 9,
+      "snippets": [
+        { "id": "review", "name": "插入评论提纲", "before": "## 留下的印象\n\n", "after": "\n\n## 想再了解的问题\n\n" },
+        { "id": "quote", "name": "摘录", "before": "\n\n> " }
+      ]
+    }
+  ]
+}

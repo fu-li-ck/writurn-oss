@@ -1,0 +1,10 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-book-export",
+  "name": "收藏导出",
+  "version": "1.1.0",
+  "description": "为书籍、电影、音乐等收藏制作年报和榜单，或把收藏数据交给自己的 Agent。",
+  "contributes": [
+    { "contract": "export.collections@1", "id": "studio", "name": "收藏导出工作室" }
+  ]
+}

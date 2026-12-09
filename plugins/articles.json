@@ -1,0 +1,79 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-articles",
+  "name": "论文博客",
+  "version": "1.1.0",
+  "description": "收藏公开学术论文、学者博客与文章，整理作者、出处、研究主题和阅读笔记。可配套启用学术检索。",
+  "contributes": [
+    {
+      "contract": "collection.type@1",
+      "id": "article",
+      "name": "论文博客",
+      "writing": {
+        "contract": "document.editor@1",
+        "label": "我的阅读笔记",
+        "placeholder": "记录自己的理解、疑问和摘录，原文链接与摘要保留在资料字段里…"
+      },
+      "fields": [
+        {
+          "id": "kind",
+          "name": "资料类型",
+          "kind": "select",
+          "options": [
+            {
+              "id": "paper",
+              "name": "学术论文"
+            },
+            {
+              "id": "chapter",
+              "name": "书籍章节"
+            },
+            {
+              "id": "blog",
+              "name": "学者博客"
+            },
+            {
+              "id": "essay",
+              "name": "公开文章"
+            }
+          ]
+        },
+        {
+          "id": "author",
+          "name": "作者",
+          "kind": "text"
+        },
+        {
+          "id": "year",
+          "name": "发表年份",
+          "kind": "number"
+        },
+        {
+          "id": "venue",
+          "name": "期刊／网站",
+          "kind": "text"
+        },
+        {
+          "id": "doi",
+          "name": "DOI",
+          "kind": "text"
+        },
+        {
+          "id": "abstract",
+          "name": "原文摘要",
+          "kind": "text"
+        },
+        {
+          "id": "fulltext",
+          "name": "全文链接",
+          "kind": "url"
+        },
+        {
+          "id": "series",
+          "name": "研究主题",
+          "kind": "text"
+        }
+      ]
+    }
+  ]
+}

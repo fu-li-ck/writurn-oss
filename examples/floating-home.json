@@ -1,0 +1,22 @@
+{
+  "manifestVersion": 2,
+  "id": "floating-home",
+  "name": "浮动收藏首页",
+  "version": "1.0.0",
+  "description": "交互展示 API v1 示例，隔离计算、只读数据、内置回退。",
+  "contributes": [
+    {
+      "contract": "presentation.extension@1",
+      "id": "view",
+      "name": "浮动收藏首页",
+      "apiVersion": 1,
+      "target": "home",
+      "permissions": [
+        "items.summary"
+      ],
+      "fallback": "builtin",
+      "fps": 12,
+      "code": "const {data,event}=input;\nconst t=(input.state?.t||0)+(event.type==='tick' ? event.dt : 0);\nconst items=data.items.slice(0,8), nodes=[];\nnodes.push({kind:'text',x:58,y:70,text:'A shelf of small worlds',size:40,font:'italic',fill:'text'});\nnodes.push({kind:'text',x:60,y:112,text:`${data.total} 件收藏 · 点击重访`,size:20,fill:'muted'});\nitems.forEach((item,i)=>{\n const x=60+(i%4)*230, y=155+Math.floor(i/4)*200+(input.motion ? Math.sin(t+i)*7 : 0);\n nodes.push({kind:'rect',x,y,width:208,height:175,radius:12,fill:'surface',stroke:'line',itemId:item.id,label:'打开 '+item.title});\n if(item.hasCover) nodes.push({kind:'image',x:x+16,y:y+12,width:58,height:86,imageId:item.id,itemId:item.id,label:'打开 '+item.title});\n else nodes.push({kind:'circle',x:x+46,y:y+55,radius:23,fill:'tint'});\n nodes.push({kind:'text',x:x+16,y:y+130,text:item.title.slice(0,11),size:20,fill:'text',itemId:item.id,label:'打开 '+item.title});\n nodes.push({kind:'text',x:x+16,y:y+156,text:item.category,size:15,fill:'muted'});\n});\nif(!items.length)nodes.push({kind:'text',x:60,y:250,text:'给喜欢的事物留一个位置。',size:30});\nreturn {height:600,background:'background',nodes,state:{t},animate:input.motion&&items.length>0};"
+    }
+  ]
+}

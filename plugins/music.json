@@ -1,0 +1,27 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-music",
+  "name": "音乐",
+  "version": "1.1.0",
+  "description": "收藏单曲、专辑或现场录音，记录表演者与听感。",
+  "contributes": [
+    {
+      "contract": "collection.type@1",
+      "id": "music",
+      "name": "音乐",
+      "catalog": { "kind": "music", "fields": { "creator": "artist", "edition": "release", "year": "release-year" } },
+      "writing": { "contract": "document.editor@1", "label": "乐评或听感", "placeholder": "记下一段旋律、一次现场或适合听它的时刻…" },
+      "fields": [
+        { "id": "artist", "name": "音乐人／表演者", "kind": "text" },
+        { "id": "release-kind", "name": "发行形式", "kind": "select", "options": [
+          { "id": "song", "name": "单曲" }, { "id": "album", "name": "专辑" }, { "id": "ep", "name": "EP" }, { "id": "live", "name": "现场录音" }
+        ] },
+        { "id": "release", "name": "所属专辑／发行版本", "kind": "text" },
+        { "id": "release-year", "name": "发行年份", "kind": "number" },
+        { "id": "rating", "name": "我的档位", "kind": "select", "role": "ranking", "options": [
+          { "id": "s", "name": "夯" }, { "id": "a", "name": "顶级" }, { "id": "b", "name": "人上人" }, { "id": "c", "name": "NPC" }, { "id": "d", "name": "拉" }
+        ] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-ticket-ocr",
+  "name": "票根识别",
+  "version": "1.0.0",
+  "description": "在本机识别票根图片。停用后仍可手动填写票根、查看原图和观影记录。",
+  "contributes": [
+    {
+      "contract": "host.capability@1",
+      "id": "service",
+      "name": "票根识别",
+      "capability": "ticket-ocr"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "manifestVersion": 1,
+  "id": "trail-journal",
+  "name": "山径手账",
+  "version": "1.0.0",
+  "description": "用于验证自定义字段、分组排序和主题的示例清单。",
+  "types": [
+    {
+      "id": "walk",
+      "name": "户外",
+      "fields": [
+        { "id": "place", "name": "地点", "kind": "text" },
+        { "id": "distance", "name": "距离（千米）", "kind": "number" },
+        {
+          "id": "tier",
+          "name": "排序档位",
+          "kind": "select",
+          "options": [
+            { "id": "s", "name": "夯" },
+            { "id": "a", "name": "顶级" },
+            { "id": "b", "name": "人上人" },
+            { "id": "c", "name": "NPC" },
+            { "id": "d", "name": "拉" }
+          ]
+        }
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "id": "clay",
+      "name": "陶土",
+      "colors": { "accent": "#844D38", "background": "#F7F0E7", "surface": "#FFFCF6", "text": "#382D25" }
+    }
+  ],
+  "views": [
+    { "id": "tier-list", "name": "山径 · 从夯到拉", "kind": "grouped", "type": "walk", "groupBy": "tier" }
+  ]
+}

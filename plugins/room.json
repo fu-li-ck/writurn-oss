@@ -1,0 +1,1 @@
+{"manifestVersion":2,"id":"liucang-room","name":"一间自己的房间","version":"1.0.0","description":"把喜欢的书、电影和唱片陈列在自己的房间，保存布置，导出一张房间画像。","contributes":[{"contract":"collection.room@1","id":"room","name":"私人房间"}]}

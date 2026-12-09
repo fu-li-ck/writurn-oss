@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>回写 Writurn · 我的收藏空间</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/huiwrite-icon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/assets/huiwrite-icon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/huiwrite-icon-180.png">
+  <style>
+    .entry-loading {
+      box-sizing: border-box;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 5vw, 56px);
+      background: radial-gradient(ellipse at 50% 38%, #fcf9ef, #ece6d9 85%);
+      color: #39342b;
+      font-family: system-ui, "Microsoft YaHei", sans-serif;
+      text-align: center;
+    }
+    .entry-loading__sheet {
+      box-sizing: border-box;
+      width: min(100%, 576px);
+      padding: clamp(35px, 8vw, 72px) 16px clamp(32px, 6vw, 56px);
+      border-block: 1px solid #bfb4a2;
+      background: linear-gradient(90deg, transparent, #fcf9ee 25%, #fcf9ee 75%, transparent);
+    }
+    .entry-loading__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      margin: 0;
+      color: #863b2f;
+      font-weight: 600;
+      letter-spacing: .09em;
+    }
+    .entry-loading__brand img { width: 30px; height: 30px; }
+    .entry-loading__leaves {
+      position: relative;
+      width: 82px;
+      height: 94px;
+      margin: 40px auto 22px;
+      perspective: 260px;
+    }
+    .entry-loading__leaf {
+      position: absolute;
+      inset: 0 8px 10px 9px;
+      box-sizing: border-box;
+      border: 1px solid #9e8d74;
+      border-radius: 2px 9px 4px 2px;
+      transform-origin: left center;
+      background: #f8edda;
+      box-shadow: 3px 4px 10px #5735211a;
+    }
+    .entry-loading__leaf:first-child { transform: rotate(-12deg) translate(-5px, 6px); background: #8f4335; border-color: #8f4335; }
+    .entry-loading__leaf:nth-child(2) { transform: rotate(9deg) translate(5px, -3px); }
+    .entry-loading__leaf:last-child {
+      background: repeating-linear-gradient(#fdf8eb 0 9px, #dfcfb4 9px 10px) 12px 23px / 40px 42px no-repeat, #fff9eb;
+      animation: entry-leaf 3s ease-in-out infinite;
+    }
+    @keyframes entry-leaf {
+      0%, 100% { transform: rotate(-2deg) rotateY(0); }
+      46%, 56% { transform: rotate(-8deg) rotateY(-38deg); }
+    }
+    .entry-loading h1 {
+      margin: 0;
+      font: 600 clamp(25px, 5vw, 38px)/1.35 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+      letter-spacing: .065em;
+    }
+    .entry-loading__track {
+      overflow: hidden;
+      width: 104px;
+      height: 2px;
+      margin: 24px auto 0;
+      background: #ded2bf;
+    }
+    .entry-loading__track::before {
+      content: "";
+      display: block;
+      width: 36px;
+      height: 100%;
+      background: #ad5946;
+      animation: entry-track 1.85s ease-in-out infinite alternate;
+    }
+    @keyframes entry-track { to { transform: translateX(68px); } }
+    .entry-loading__reconnect {
+      min-height: 1.6rem;
+      margin: 14px 0 0;
+      visibility: hidden;
+      animation: entry-reconnect .01s 9s forwards;
+      font-size: 14px;
+    }
+    .entry-loading__reconnect a { color: #83392a; text-underline-offset: 4px; }
+    @keyframes entry-reconnect { to { visibility: visible; } }
+    @media (prefers-reduced-motion: reduce) {
+      .entry-loading__leaf:last-child, .entry-loading__track::before { animation: none; }
+      .entry-loading__track::before { transform: translateX(34px); }
+    }
+  </style>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/film-ticket.css">
+  <link rel="stylesheet" href="/book-export.css">
+  <link rel="stylesheet" href="/book-export-studio.css">
+  <link rel="stylesheet" href="/annual-report.css">
+  <link rel="stylesheet" href="/presentation.css">
+  <link rel="stylesheet" href="/writing-workspace.css">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <script type="module" src="/export-entry.js" data-app-entry></script>
+</head>
+<body>
+  <div id="root" aria-live="off">
+    <main class="entry-loading">
+      <div class="entry-loading__sheet">
+        <p class="entry-loading__brand"><img src="/assets/huiwrite-icon.svg" alt="">回写 <span lang="en">Writurn</span></p>
+        <div class="entry-loading__leaves" aria-hidden="true"><i class="entry-loading__leaf"></i><i class="entry-loading__leaf"></i><i class="entry-loading__leaf"></i></div>
+        <h1 aria-live="polite">正在打开回写</h1>
+        <div class="entry-loading__track" aria-hidden="true"></div>
+        <p class="entry-loading__reconnect"><a href="">重新连接</a></p>
+        <noscript><p>请启用 JavaScript 后重新打开回写。</p></noscript>
+      </div>
+    </main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

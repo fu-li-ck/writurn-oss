@@ -1,0 +1,8 @@
+{
+  "manifestVersion":2,"id":"liucang-questions","name":"问题页","version":"1.0.0",
+  "description":"可选研究扩展。围绕一个问题汇集书籍、电影、文章与阅读片段，写下当前理解，带着材料起稿。问题页仅自己可见。",
+  "contributes":[
+    {"contract":"host.capability@1","id":"service","name":"问题页","capability":"questions"},
+    {"contract":"collection.type@1","id":"question","name":"问题页","writing":{"contract":"document.editor@1","label":"当前理解","placeholder":"这个问题为什么值得继续想？先记下现在的理解…"},"fields":[]}
+  ]
+}

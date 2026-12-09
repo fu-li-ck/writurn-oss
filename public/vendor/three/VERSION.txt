@@ -1,0 +1,4 @@
+three.js 0.180.0 — MIT
+Source: https://registry.npmjs.org/three/-/three-0.180.0.tgz
+Only addon import paths adapted for local serving.
+Addons: OrbitControls, RoomEnvironment, GLTFLoader, BufferGeometryUtils.

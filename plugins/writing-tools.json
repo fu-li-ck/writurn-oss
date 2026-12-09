@@ -1,0 +1,32 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-writing",
+  "name": "共享写作工具",
+  "version": "1.0.0",
+  "description": "为各种收藏类型提供专注写作和 Markdown 工具。可分别设为不同类型的首选。",
+  "contributes": [
+    {
+      "contract": "document.editor@1",
+      "id": "focus",
+      "name": "专注写作",
+      "formats": ["plain@1", "markdown@1"],
+      "defaultFormat": "plain@1",
+      "rows": 11
+    },
+    {
+      "contract": "document.editor@1",
+      "id": "markdown",
+      "name": "Markdown 写作",
+      "formats": ["markdown@1"],
+      "defaultFormat": "markdown@1",
+      "rows": 9,
+      "monospace": true,
+      "snippets": [
+        { "id": "heading", "name": "小标题", "before": "\n\n## " },
+        { "id": "bold", "name": "加粗", "before": "**", "after": "**" },
+        { "id": "quote", "name": "引文", "before": "\n\n> " },
+        { "id": "list", "name": "列表项", "before": "\n- " }
+      ]
+    }
+  ]
+}

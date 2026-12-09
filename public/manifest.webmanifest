@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "回写 Writurn · 收藏与写作",
+  "short_name": "回写 Writurn",
+  "description": "连接书籍、电影与多源资料，在阅读与写作中重新理解。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f5f0",
+  "theme_color": "#a94834",
+  "icons": [
+    {
+      "src": "/assets/huiwrite-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/huiwrite-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/huiwrite-icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

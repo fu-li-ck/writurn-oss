@@ -1,0 +1,15 @@
+{
+  "manifestVersion": 2,
+  "id": "shared-ranking",
+  "name": "共用分级视图",
+  "version": "1.0.0",
+  "description": "按每种收藏类型自己的档位和顺序分组。",
+  "contributes": [
+    {
+      "contract": "collection.grouped-view@1",
+      "id": "by-tier",
+      "name": "按档位浏览",
+      "requires": { "contract": "collection.type@1", "role": "ranking" }
+    }
+  ]
+}

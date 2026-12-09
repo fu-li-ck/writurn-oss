@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>隔离工具</title>
+<script>
+(() => {
+  let worker;
+  let started = false;
+  let timer;
+  function stop() { clearTimeout(timer); worker?.terminate(); worker = undefined; }
+  addEventListener('pagehide', stop);
+  addEventListener('message', event => {
+    if (event.source !== parent || !event.data || typeof event.data !== 'object') return;
+    if (event.data.type === 'cancel') return stop();
+    if (started || event.data.type !== 'run') return;
+    started = true;
+    const { token, code, input } = event.data;
+    if (typeof token !== 'string' || typeof code !== 'string' || code.length > 24000 || typeof input !== 'string' || input.length > 200000) return;
+    const finish = message => { stop(); parent.postMessage({ type: 'result', token, ...message }, '*'); };
+    const source = `
+      const send = postMessage.bind(self);
+      for (const key of ['Worker', 'SharedWorker', 'BroadcastChannel']) Object.defineProperty(self, key, { value: undefined, writable: false, configurable: false });
+      onmessage = async event => {
+        onmessage = null;
+        try {
+          const AsyncFunction = Object.getPrototypeOf(async function(){}).constructor;
+          const value = await new AsyncFunction('input', '"use strict";\\n' + event.data.code)(event.data.input);
+          const output = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+          if (typeof output !== 'string') throw new Error('工具需要返回文本或 JSON');
+          if (output.length > 200000) throw new Error('输出超过 20 万字符，请缩小输入');
+          send({ output });
+        } catch (error) { send({ error: String(error?.message || '工具运行失败').slice(0, 300) }); }
+      };
+    `;
+    const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+    try {
+      worker = new Worker(url);
+      worker.onmessage = event => {
+        const data = event.data;
+        if (typeof data?.output === 'string' && data.output.length <= 200000) finish({ output: data.output });
+        else finish({ error: typeof data?.error === 'string' ? data.error.slice(0, 300) : '工具输出格式无效或过大' });
+      };
+      worker.onerror = () => finish({ error: '工具运行失败，请检查脚本' });
+      timer = setTimeout(() => finish({ error: '运行超过 5 秒，已停止。请缩小输入或调整脚本。' }), 5000);
+      worker.postMessage({ code, input });
+    } catch { finish({ error: '当前浏览器无法启动隔离工具' }); }
+    finally { URL.revokeObjectURL(url); }
+  });
+  parent.postMessage({ type: 'ready' }, '*');
+})();
+</script></html>

@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f9f6ef;
+  --ink: #25261e;
+  --muted: #655f52;
+  --line: #d9d3c6;
+  --accent: #3b503d;
+  --on-accent: #fffef9;
+  font: 13px/1.55 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #22241f;
+    --ink: #f4f0e6;
+    --muted: #c6c0b2;
+    --line: #44483e;
+    --accent: #cbdcbc;
+    --on-accent: #263326;
+  }
+}
+body { box-sizing: border-box; width: 352px; margin: 0; padding: 19px; background: var(--paper); color: var(--ink); }
+header { display: flex; gap: 10px; align-items: center; padding-block-end: 12px; border-block-end: 1px solid var(--line); }
+header img { border-radius: 5px; }
+h1 { margin: 0; font: 600 21px/1.2 "Noto Serif CJK SC", "Songti SC", SimSun, serif; }
+p { margin: 12px 0; }
+#scope, footer { color: var(--muted); }
+#report { font-variant-numeric: tabular-nums; white-space: pre-line; }
+#report:empty { display: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+button, a.secondary {
+  box-sizing: border-box; min-height: 34px; padding: 6px 12px; border: 1px solid var(--accent); border-radius: 5px;
+  background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+button.secondary, a.secondary { border-color: var(--line); background: transparent; color: var(--ink); }
+a.secondary { display: inline-flex; align-items: center; }
+button:hover, a.secondary:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+#preview { margin: 14px 0 0; padding: 8px 0 0 24px; border-block-start: 1px solid var(--line); }
+#preview li { padding: 3px 0; overflow-wrap: anywhere; }
+footer { margin-block-start: 16px; border-block-start: 1px solid var(--line); padding-block-start: 10px; font-size: 12px; }

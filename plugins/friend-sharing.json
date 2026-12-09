@@ -1,0 +1,10 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-sharing",
+  "name": "好友分享",
+  "version": "1.0.0",
+  "description": "给好友发一张收藏卡片，附一句话，并选择要展示的内容。",
+  "contributes": [
+    { "contract": "sharing.card@1", "id": "snapshot", "name": "收藏卡片" }
+  ]
+}

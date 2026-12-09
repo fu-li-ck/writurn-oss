@@ -1,0 +1,14 @@
+{
+  "manifestVersion": 2,
+  "id": "my-text-cleanup",
+  "name": "段落整理",
+  "version": "1.0.0",
+  "description": "把手动粘贴的文字整理成段落。运行后预览并复制，不改动任何收藏。",
+  "contributes": [{
+    "contract": "utility.script@1",
+    "id": "paragraphs",
+    "name": "整理空行",
+    "inputHint": "粘贴需要整理的文字。只会收到这里的输入。",
+    "code": "return input.replace(/\\r\\n/g, '\\n').split('\\n').map(line => line.trimEnd()).join('\\n').replace(/\\n{3,}/g, '\\n\\n').trim();"
+  }]
+}

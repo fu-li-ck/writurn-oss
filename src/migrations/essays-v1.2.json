@@ -1,0 +1,65 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-essays",
+  "name": "随笔与写作",
+  "version": "1.2.0",
+  "description": "写自己的随笔、感想、书评、影评和研究札记。使用共享写作室、自动草稿与资料引用。",
+  "contributes": [
+    {
+      "contract": "collection.type@1",
+      "id": "essay",
+      "name": "随笔",
+      "writing": {
+        "contract": "document.editor@1",
+        "label": "随笔正文",
+        "placeholder": "从一句话开始，或打开旧稿继续写…"
+      },
+      "fields": [
+        {
+          "id": "kind",
+          "name": "文稿类型",
+          "kind": "select",
+          "options": [
+            {
+              "id": "fragment",
+              "name": "想法片段"
+            },
+            {
+              "id": "diary",
+              "name": "日记"
+            },
+            {
+              "id": "article",
+              "name": "随笔文章"
+            },
+            {
+              "id": "draft",
+              "name": "文稿"
+            },
+            {
+              "id": "reflection",
+              "name": "阅读感想"
+            },
+            {
+              "id": "book-review",
+              "name": "书评"
+            },
+            {
+              "id": "film-review",
+              "name": "影评"
+            },
+            {
+              "id": "research-note",
+              "name": "研究札记"
+            }
+          ]
+        },
+        {
+          "id": "series",
+          "name": "主题／系列",
+          "kind": "text"
+        }
+      ]
+    }
+  ]
+}

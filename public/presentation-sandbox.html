@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>交互展示隔离线程</title><script>
+(() => {
+  let worker, timer, token, started=false, busy=false;
+  const stop=()=>{clearTimeout(timer);worker?.terminate();worker=undefined;};
+  const fail=message=>{stop();parent.postMessage({type:'error',token,message},'*');};
+  addEventListener('pagehide',stop);
+  addEventListener('message',event=>{
+    if(event.source!==parent || !event.data || typeof event.data!=='object')return;
+    const message=event.data;
+    if(message.type==='dispose')return stop();
+    if(message.type==='init' && !started) {
+      started=true; token=message.token;
+      if(typeof token!=='string'||typeof message.code!=='string'||message.code.length>24000)return fail('扩展初始化无效');
+      const source=`const send=postMessage.bind(self);let render;
+        for(const key of ['Worker','SharedWorker','BroadcastChannel'])Object.defineProperty(self,key,{value:undefined,writable:false,configurable:false});
+        onmessage=async event=>{try{
+          if(event.data.type==='init') {const F=Object.getPrototypeOf(async function(){}).constructor;render=new F('input','"use strict";\\n'+event.data.code);send({type:'ready'});return;}
+          const value=await render(event.data.input);
+          const json=JSON.stringify(value);if(typeof json!=='string'||json.length>100000)throw new Error('输出超过限制');
+          send({type:'frame',seq:event.data.seq,value:JSON.parse(json)});
+        }catch(error){send({type:'error',message:String(error?.message||'运行失败').slice(0,200)});}};`;
+      const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+      try{
+        worker=new Worker(url);
+        worker.onerror=()=>fail('扩展脚本运行失败');
+        worker.onmessage=event=>{
+          if(!worker)return;
+          const data=event.data;
+          if(data?.type==='error')return fail(String(data.message).slice(0,200));
+          if(data?.type==='ready'||(data?.type==='frame'&&busy)){clearTimeout(timer);busy=false;parent.postMessage({...data,token},'*');}
+        };
+        timer=setTimeout(()=>fail('扩展启动超时'),1500);
+        worker.postMessage({type:'init',code:message.code});
+      }catch{fail('无法启动扩展线程');}finally{URL.revokeObjectURL(url);}
+    } else if(message.type==='event' && message.token===token && worker && !busy) {
+      busy=true;timer=setTimeout(()=>fail('扩展响应超时，已停止'),1200);
+      worker.postMessage({type:'event',seq:message.seq,input:message.input});
+    }
+  });
+  parent.postMessage({type:'boot'},'*');
+})();
+</script></html>

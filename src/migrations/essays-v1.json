@@ -1,0 +1,49 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-essays",
+  "name": "随笔",
+  "version": "1.0.0",
+  "description": "从一句话到长文，给想法片段、日记和个人文稿留一个地方。",
+  "contributes": [
+    {
+      "contract": "collection.type@1",
+      "id": "essay",
+      "name": "随笔",
+      "writing": {
+        "contract": "document.editor@1",
+        "label": "随笔正文",
+        "placeholder": "从一句话开始，或打开旧稿继续写…"
+      },
+      "fields": [
+        {
+          "id": "kind",
+          "name": "文稿类型",
+          "kind": "select",
+          "options": [
+            {
+              "id": "fragment",
+              "name": "想法片段"
+            },
+            {
+              "id": "diary",
+              "name": "日记"
+            },
+            {
+              "id": "article",
+              "name": "随笔文章"
+            },
+            {
+              "id": "draft",
+              "name": "文稿"
+            }
+          ]
+        },
+        {
+          "id": "series",
+          "name": "主题／系列",
+          "kind": "text"
+        }
+      ]
+    }
+  ]
+}

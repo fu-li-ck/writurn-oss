@@ -1,0 +1,15 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-documents",
+  "name": "文稿解析",
+  "version": "1.0.0",
+  "description": "在本机解析 Word 和 PDF，先预览再加入文稿。纯文本与 Markdown 可直接使用。",
+  "contributes": [
+    {
+      "contract": "host.capability@1",
+      "id": "service",
+      "name": "文稿解析",
+      "capability": "documents"
+    }
+  ]
+}

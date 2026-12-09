@@ -1,0 +1,45 @@
+{
+  "manifestVersion": 2,
+  "id": "film-criticism-materials",
+  "name": "影评素材库",
+  "version": "1.1.0",
+  "derivedFrom": { "id": "liucang-films", "version": "1.1.0" },
+  "description": "记录场景位置、画面观察和批评切口，在写作时引用带有原记录链接的素材。",
+  "contributes": [
+    {
+      "contract": "collection.type@1",
+      "id": "film",
+      "name": "影评素材库",
+      "catalog": { "kind": "film", "fields": { "creator": "director", "year": "release-year", "edition": "cut" } },
+      "writing": { "contract": "document.editor@1", "label": "画面观察", "placeholder": "先记下镜头里看得见、听得到的细节，再想这些细节支撑怎样的判断。" },
+      "fields": [
+        { "id": "director", "name": "导演", "kind": "text" },
+        { "id": "release-year", "name": "上映年份", "kind": "number" },
+        { "id": "cut", "name": "观看版本", "kind": "text" },
+        { "id": "scene", "name": "场景定位", "kind": "text" },
+        { "id": "angle", "name": "批评切口", "kind": "text" }
+      ]
+    },
+    {
+      "contract": "appearance.layout@1",
+      "id": "scene-cards",
+      "name": "镜头素材卡",
+      "target": { "surface": "library", "type": "film-criticism-materials/film" },
+      "tree": {
+        "kind": "repeat", "source": "items", "columns": 1, "narrowColumns": 1, "gap": 8,
+        "item": {
+          "kind": "stack", "gap": 4,
+          "style": { "background": "#f8f2e5", "color": "#263a45", "border": "#ccc4b3", "radius": 3, "padding": 12 },
+          "children": [
+            { "kind": "grid", "columns": 2, "narrowColumns": 2, "gap": 8, "children": [
+              { "kind": "text", "bind": "title", "variant": "title" },
+              { "kind": "text", "bind": "field:angle", "variant": "caption", "style": { "color": "#893c2d", "align": "right" } }
+            ] },
+            { "kind": "text", "bind": "field:scene", "variant": "caption", "style": { "color": "#56636c" } },
+            { "kind": "text", "bind": "excerpt", "variant": "body", "fallback": "写下可以带进评论的一条观察。" }
+          ]
+        }
+      }
+    }
+  ]
+}

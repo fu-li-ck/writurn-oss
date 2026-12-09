@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: writurn-demo
+    runtime: node
+    plan: free
+    autoDeployTrigger: off
+    buildCommand: npx --yes pnpm@11.25.0 install --frozen-lockfile --prod
+    startCommand: node scripts/interview/render-start.mjs
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.3
+      - key: SKIP_INSTALL_DEPS
+        value: "true"

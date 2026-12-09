@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-films",
+  "name": "电影",
+  "version": "1.1.0",
+  "description": "记录导演、上映年份与观影日期，保存短评和长影评。",
+  "contributes": [
+    {
+      "contract": "collection.type@1",
+      "id": "film",
+      "name": "电影",
+      "catalog": { "kind": "film", "fields": { "creator": "director", "year": "release-year", "edition": "cut" } },
+      "writing": { "contract": "document.editor@1", "label": "影评或观影笔记", "placeholder": "哪个镜头或场景最让你印象深刻？" },
+      "fields": [
+        { "id": "director", "name": "导演", "kind": "text" },
+        { "id": "release-year", "name": "上映年份", "kind": "number" },
+        { "id": "watched", "name": "观影日期", "kind": "date" },
+        { "id": "cut", "name": "观看版本／场次", "kind": "text" },
+        { "id": "rating", "name": "我的档位", "kind": "select", "role": "ranking", "options": [
+          { "id": "s", "name": "夯" }, { "id": "a", "name": "顶级" }, { "id": "b", "name": "人上人" }, { "id": "c", "name": "NPC" }, { "id": "d", "name": "拉" }
+        ] }
+      ]
+    }
+  ]
+}

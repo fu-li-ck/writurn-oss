@@ -1,0 +1,15 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-research",
+  "name": "学术检索",
+  "version": "1.0.0",
+  "description": "通过 Crossref 检索论文、章节和 DOI，预览公开文章元数据。停用后保留已收藏资料。",
+  "contributes": [
+    {
+      "contract": "host.capability@1",
+      "id": "service",
+      "name": "学术检索",
+      "capability": "research"
+    }
+  ]
+}

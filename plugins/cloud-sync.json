@@ -1,0 +1,15 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-cloud-sync",
+  "name": "网盘同步预览版",
+  "version": "1.2.0",
+  "description": "支持 WebDAV、百度网盘和阿里云盘；可选择客户端同步目录或自有应用官方直连，自动交换内容、插件与设置。",
+  "contributes": [
+    {
+      "contract": "host.capability@1",
+      "id": "service",
+      "name": "网盘同步预览版",
+      "capability": "cloud-sync"
+    }
+  ]
+}

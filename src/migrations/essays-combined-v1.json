@@ -1,0 +1,135 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-essays",
+  "name": "文章与随笔",
+  "version": "1.1.0",
+  "description": "收藏学术论文与学者博客，写随笔、感想、书评和影评。原文资料与自己的文字分开保存。",
+  "contributes": [
+    {
+      "contract": "collection.type@1",
+      "id": "essay",
+      "name": "随笔",
+      "writing": {
+        "contract": "document.editor@1",
+        "label": "随笔正文",
+        "placeholder": "从一句话开始，或打开旧稿继续写…"
+      },
+      "fields": [
+        {
+          "id": "kind",
+          "name": "文稿类型",
+          "kind": "select",
+          "options": [
+            {
+              "id": "fragment",
+              "name": "想法片段"
+            },
+            {
+              "id": "diary",
+              "name": "日记"
+            },
+            {
+              "id": "article",
+              "name": "随笔文章"
+            },
+            {
+              "id": "draft",
+              "name": "文稿"
+            },
+            {
+              "id": "reflection",
+              "name": "阅读感想"
+            },
+            {
+              "id": "book-review",
+              "name": "书评"
+            },
+            {
+              "id": "film-review",
+              "name": "影评"
+            },
+            {
+              "id": "research-note",
+              "name": "研究札记"
+            }
+          ]
+        },
+        {
+          "id": "series",
+          "name": "主题／系列",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "contract": "collection.type@1",
+      "id": "article",
+      "name": "文章资料",
+      "writing": {
+        "contract": "document.editor@1",
+        "label": "我的阅读笔记",
+        "placeholder": "记录自己的理解、疑问和摘录，原文链接与摘要保留在资料字段里…"
+      },
+      "fields": [
+        {
+          "id": "kind",
+          "name": "资料类型",
+          "kind": "select",
+          "options": [
+            {
+              "id": "paper",
+              "name": "学术论文"
+            },
+            {
+              "id": "chapter",
+              "name": "书籍章节"
+            },
+            {
+              "id": "blog",
+              "name": "学者博客"
+            },
+            {
+              "id": "essay",
+              "name": "公开文章"
+            }
+          ]
+        },
+        {
+          "id": "author",
+          "name": "作者",
+          "kind": "text"
+        },
+        {
+          "id": "year",
+          "name": "发表年份",
+          "kind": "number"
+        },
+        {
+          "id": "venue",
+          "name": "期刊／网站",
+          "kind": "text"
+        },
+        {
+          "id": "doi",
+          "name": "DOI",
+          "kind": "text"
+        },
+        {
+          "id": "abstract",
+          "name": "原文摘要",
+          "kind": "text"
+        },
+        {
+          "id": "fulltext",
+          "name": "全文链接",
+          "kind": "url"
+        },
+        {
+          "id": "series",
+          "name": "研究主题",
+          "kind": "text"
+        }
+      ]
+    }
+  ]
+}

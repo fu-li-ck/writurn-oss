@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>留藏 · 豆瓣收藏导出</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icon.png" width="28" height="28" alt="">
+    <h1>导出豆瓣收藏</h1>
+  </header>
+  <main>
+    <p id="scope">打开豆瓣读书或电影的收藏列表后，在该页点击本扩展。</p>
+    <p id="report" role="status" aria-atomic="true"></p>
+    <div class="actions">
+      <button id="read" type="button" hidden>读取书单</button>
+      <button id="stop" type="button" class="secondary" hidden>停止</button>
+      <button id="save" type="button" hidden>下载书单 JSON</button>
+      <a id="resume" class="secondary" target="_blank" rel="noopener noreferrer" hidden>打开中断页</a>
+    </div>
+    <div id="open-shelf" class="actions">
+      <a class="secondary" target="_blank" rel="noopener noreferrer" href="https://book.douban.com/mine?status=collect">打开豆瓣「读过」</a>
+      <a class="secondary" target="_blank" rel="noopener noreferrer" href="https://movie.douban.com/mine?status=collect">打开豆瓣「看过」</a>
+    </div>
+    <ol id="preview" aria-label="收藏预览" hidden></ol>
+  </main>
+  <footer>收藏由浏览器保存到本地。下载后，在留藏选择「批量迁移书单」或「批量迁移片单」，再上传文件预览。</footer>
+</body>
+</html>

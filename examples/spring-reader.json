@@ -1,0 +1,22 @@
+{
+  "manifestVersion": 2,
+  "id": "spring-reader",
+  "name": "弹性翻页阅读器",
+  "version": "1.0.0",
+  "description": "交互展示 API v1 示例，隔离计算、只读数据、内置回退。",
+  "contributes": [
+    {
+      "contract": "presentation.extension@1",
+      "id": "view",
+      "name": "弹性翻页阅读器",
+      "apiVersion": 1,
+      "target": "reader",
+      "permissions": [
+        "document.text"
+      ],
+      "fallback": "builtin",
+      "fps": 24,
+      "code": "const {data,event}=input;\nconst chars=Array.from(data.document.text);\nconst pageSize=196,total=Math.max(1,Math.ceil(chars.length/pageSize));\nlet {page=0,x=0,v=0}=input.state||{};\nif(event.type==='activate'){\n const next=Math.max(0,Math.min(total-1,page+(event.action==='next'?1:-1)));\n if(next!==page){page=next;x=event.action==='next'?65:-65;v=0;}\n}\nif(event.type==='tick'){const dt=Math.min(.05,event.dt);v+=(-75*x-16*v)*dt;x+=v*dt;}\nif(!input.motion||Math.abs(x)<.3){x=0;v=0;}\nconst lines=chars.slice(page*pageSize,(page+1)*pageSize).join('').replace(/\\n/g,' ').match(/[\\s\\S]{1,28}/gu)||['正文为空'];\nconst nodes=[{kind:'rect',x:50+x,y:24,width:900,height:550,radius:8,fill:'surface',stroke:'line',rotate:x/65},\n {kind:'text',x:90+x,y:80,text:data.document.title.slice(0,24),size:28,fill:'accent'}];\nlines.forEach((text,i)=>nodes.push({kind:'text',x:90+x,y:134+i*44,text,size:28,fill:'text'}));\nnodes.push({kind:'text',x:90,y:535,text:'上一页',size:24,fill:page?'accent':'muted',action:'prev',label:'上一页'},\n {kind:'text',x:440,y:535,text:`${page+1} / ${total}`,size:20,fill:'muted'},\n {kind:'text',x:800,y:535,text:'下一页',size:24,fill:page<total-1?'accent':'muted',action:'next',label:'下一页'});\nreturn {height:600,nodes,state:{page,x,v},animate:input.motion&&Math.abs(x)>.3};"
+    }
+  ]
+}

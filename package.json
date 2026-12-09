@@ -1,0 +1,24 @@
+{
+  "name": "liucang",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test",
+    "test:plugins-browser": "node scripts/check-plugin-tools.mjs",
+    "test:agent-browser": "node scripts/check-agent-browser.mjs",
+    "test:cloud-sync-browser": "node scripts/check-cloud-sync-browser.mjs",
+    "build:windows": "node scripts/build-windows-app.mjs"
+  },
+  "dependencies": {
+    "mammoth": "1.13.0",
+    "parse5": "8.1.1",
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0"
+  }
+}

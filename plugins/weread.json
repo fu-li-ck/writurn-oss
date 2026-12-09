@@ -1,0 +1,15 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-weread",
+  "name": "微信读书连接",
+  "version": "1.0.0",
+  "description": "读取微信读书书架、划线和想法，补全原版资料。密钥仅用于当次请求。",
+  "contributes": [
+    {
+      "contract": "host.capability@1",
+      "id": "service",
+      "name": "微信读书连接",
+      "capability": "weread"
+    }
+  ]
+}

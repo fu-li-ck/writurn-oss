@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "留藏 · 豆瓣收藏导出",
+  "version": "0.2.0",
+  "description": "从当前打开的豆瓣读书或电影收藏列表读取条目，保存为留藏可导入的 JSON。",
+  "permissions": ["activeTab", "scripting"],
+  "icons": { "192": "icon.png" },
+  "action": {
+    "default_title": "留藏 · 豆瓣收藏导出",
+    "default_icon": "icon.png",
+    "default_popup": "popup.html"
+  }
+}

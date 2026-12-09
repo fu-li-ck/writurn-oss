@@ -1,0 +1,12 @@
+/data/
+/导出/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.sqlite.sync-key
+*.log
+node_modules/
+/dist/
+/build/

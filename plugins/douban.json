@@ -1,0 +1,15 @@
+{
+  "manifestVersion": 2,
+  "id": "liucang-douban",
+  "name": "豆瓣连接",
+  "version": "1.0.0",
+  "description": "搜索作品、解析详情和导入豆瓣收藏。停用后保留已有来源与阅读记录。",
+  "contributes": [
+    {
+      "contract": "host.capability@1",
+      "id": "service",
+      "name": "豆瓣连接",
+      "capability": "douban"
+    }
+  ]
+}
